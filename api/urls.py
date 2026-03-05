@@ -12,6 +12,7 @@ urlpatterns = [
 
     # Application
     path('api/', include('business.urls')),
+    path('api/', include('user.urls')),
 
     # JWT
     path('api/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
