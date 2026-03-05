@@ -18,10 +18,25 @@ class Book(models.Model):
     inventory = models.PositiveIntegerField()
     daily_fee = models.DecimalField(max_digits=10, decimal_places=2)
 
+    def __str__(self):
+        return f"{self.title} | {self.author}"
+
 
 class BorrowingOrder(models.Model):
-    borrow_date = models.DateField()
+    borrow_date = models.DateField(auto_now_add=True)
     expected_return_date = models.DateField()
-    actual_return_date = models.DateField()
+    actual_return_date = models.DateField(null=True, blank=True, default=None)
     book = models.ForeignKey(Book, on_delete=models.SET_NULL, null=True, blank=False)
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=False)
+
+    @property
+    def is_active(self):
+        return self.actual_return_date is None
+
+    @property
+    def total_cost(self):
+        end_date = self.actual_return_date if self.actual_return_date else self.expected_return_date
+        duration = end_date - self.borrow_date
+        days = max(duration.days, 1)
+
+        return self.book.daily_fee * days
