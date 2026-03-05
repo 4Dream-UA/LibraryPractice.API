@@ -4,8 +4,8 @@ from .views import BookViewSet
 
 
 router = DefaultRouter()
-router.register(r'business', BookViewSet, basename='business')
+router.register(r'book', BookViewSet, basename='book')
 
 urlpatterns = [
-    path('book/', include(router.urls)),
+    path('business/', include(router.urls)),
 ]
