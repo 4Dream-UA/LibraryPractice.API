@@ -16,3 +16,11 @@ class Book(models.Model):
     )
     inventory = models.PositiveIntegerField()
     daily_fee = models.DecimalField(max_digits=10, decimal_places=2)
+
+
+class BorrowingOrder(models.Model):
+    borrow_date = models.DateField()
+    expected_return_date = models.DateField()
+    actual_return_date = models.DateField()
+    book = models.ForeignKey(Book, on_delete=models.SET_NULL, null=True, blank=False)
+    user = models.ForeignKey("User", on_delete=models.SET_NULL, null=True, blank=False)
