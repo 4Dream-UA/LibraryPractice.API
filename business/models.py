@@ -1,6 +1,6 @@
 from django.db import models
 from django.utils.translation import gettext_lazy as _
-from user.models import MyUser
+from django.conf import settings
 
 
 class Book(models.Model):
@@ -24,4 +24,4 @@ class BorrowingOrder(models.Model):
     expected_return_date = models.DateField()
     actual_return_date = models.DateField()
     book = models.ForeignKey(Book, on_delete=models.SET_NULL, null=True, blank=False)
-    user = models.ForeignKey(MyUser, on_delete=models.SET_NULL, null=True, blank=False)
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=False)
