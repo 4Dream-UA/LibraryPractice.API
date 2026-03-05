@@ -7,5 +7,5 @@ router = DefaultRouter()
 router.register(r'business', BookViewSet, basename='business')
 
 urlpatterns = [
-    path('', include(router.urls)),
+    path('book/', include(router.urls)),
 ]
