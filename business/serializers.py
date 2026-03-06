@@ -33,7 +33,6 @@ class BorrowingSerializer(serializers.ModelSerializer):
 
         if request and request.user.is_staff:
             self.fields['actual_return_date'].read_only = False
-            self.fields['user'].read_only = False
 
     def create(self, validated_data):
         validated_data['user'] = self.context['request'].user
