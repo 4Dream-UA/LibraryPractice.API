@@ -2,14 +2,15 @@ import requests
 from django.db.models.signals import post_save
 from django.dispatch import receiver
 from django.conf import settings
+import os
 from .models import BorrowingOrder
 
 
 @receiver(post_save, sender=BorrowingOrder)
 def notify_admin_on_new_borrowing(sender, instance, created, **kwargs):
     if created:
-        token = "6780711222:AAHJY_R6HdeFXXk_5YgXRvDDSkoSYZQON1k"
-        chat_id = 1357991513
+        token = os.getenv('TOKEN')
+        chat_id = os.getenv('CHAT_ID')
 
         message = (
             f"📚 <b>New order!</b>\n\n"
