@@ -24,3 +24,20 @@ class BorrowingSerializer(serializers.ModelSerializer):
     def create(self, validated_data):
         validated_data['user'] = self.context['request'].user
         return super().create(validated_data)
+
+    def validate(self, attrs):
+        borrow_date = self.instance.borrow_date if self.instance else date.today()
+        actual_return = attrs.get("actual_return_date")
+        expected_return = attrs.get("expected_return_date")
+
+        if actual_return and actual_return < borrow_date:
+            raise serializers.ValidationError(
+                {"actual_return_date": "Actual return date cannot be before borrow date."}
+            )
+
+        if expected_return and expected_return < borrow_date:
+            raise serializers.ValidationError(
+                {"expected_return_date": "Expected return date cannot be in the past."}
+            )
+
+        return attrs
