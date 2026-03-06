@@ -40,3 +40,18 @@ class BorrowingOrder(models.Model):
         days = max(duration.days, 1)
 
         return self.book.daily_fee * days
+
+    def save(self, *args, **kwargs):
+        if not self.pk:
+            if self.book.inventory <= 0:
+                raise ValidationError("Out of stock.")
+            self.book.inventory -= 1
+            self.book.save()
+
+        else:
+            old_instance = BorrowingOrder.objects.get(pk=self.pk)
+            if old_instance.actual_return_date is None and self.actual_return_date is not None:
+                self.book.inventory += 1
+                self.book.save()
+
+        super().save(*args, **kwargs)
